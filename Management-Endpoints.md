@@ -1,5 +1,3 @@
-## Management REST Endpoints
-
 The Guardian package provides REST API endpoints to view and manage Rolegroups and Roles.
 
 #### List roles
