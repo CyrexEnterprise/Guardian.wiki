@@ -2,37 +2,118 @@ The Guardian package provides REST API endpoints to view and manage Rolegroups a
 
 The endpoints are all protected by this package's very own RBAC system. The requests have to be performe through an [oauth2-stack](https://github.com/Cloudoki/Oauth2-stack) user and this user needs to have a rolegroup that has the permissions described [here](role-based-access-control).
 
-#### List roles
+### List roles
 
 This will list all roles (permissions) which includes the permissions provided by this package itself ([see wiki](role-based-access-control)) and the roles that might have been created by the user's base application.
 
 * `GET /guardian/roles`
 
-#### List rolegroups
+Response payload:
+
+```
+[
+  {
+    "id": 1,
+    "slug": "rolegroup:view",
+    "description": "View rolegroups"
+  },
+  {
+    "id": 2,
+    "slug": "rolegroup:manage",
+    "description": "Manage rolegroups"
+  },
+  // ...
+]
+```
+
+### List rolegroups
 
 List all existing Rolegroups.
 
 * `GET /guardian/rolegroups`
 
-#### Get a rolegroup
+Response payload:
+
+```
+[
+  {
+    "id": 1,
+    "name": "Some Rolegroup",
+    "description": "Some Rolegroup Description",
+    "roles": [
+      {
+        "id": 1,
+        "slug": "rolegroup:view"
+      },
+      {
+        "id": 2,
+        "slug": "rolegroup:manage"
+      },
+      // ...
+    ]
+  },
+  // ...
+]
+```
+
+### Get a rolegroup
 
 Fetches an individual rolegroup with associated roles.
 
 * `GET /guardian/rolegroups/:id`
 
-#### Create a rolegroup
+Response payload:
+
+```
+{
+  "id": 1,
+  "name": "Some Rolegroup",
+  "description": "Some Rolegroup Description",
+  "roles": [
+    {
+      "id": 1,
+      "slug": "rolegroup:view"
+    },
+    {
+      "id": 2,
+      "slug": "rolegroup:manage"
+    },
+    // ...
+  ]
+}
+```
+
+### Create a rolegroup
 
 Create a new rolegroup with name and certain roles.
 
 * `POST /guardian/rolegroups`
 
-#### Update a rolegroup
+Request payload:
+
+```
+{
+  "name": "Some Rolegroup",
+  "description": "Some Rolegroup Description",
+  "roles": [1, 2, 3]
+}
+```
+
+### Update a rolegroup
 
 Update an existing rolegroup with name and certain roles.
 
 * `PATCH /guardian/rolegroups/:id`
 
-#### Remove a rolegroup
+```
+{
+  "name": "Some Updated Rolegroup",
+  "description": "Some Updated Rolegroup Description",
+  "roles": [2, 3, 4]
+}
+```
+
+### Remove a rolegroup
 
 Remove an existing rolegroup.
 
