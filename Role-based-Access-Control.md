@@ -1,5 +1,3 @@
-## Roles and Permissions
-
 The Guardian package provides REST API endpoints to view and manage Rolegroups and Roles.
 
 ## Permissions
