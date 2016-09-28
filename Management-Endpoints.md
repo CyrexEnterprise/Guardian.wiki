@@ -34,8 +34,8 @@ List all existing Rolegroups.
 
 The list can optionally be filtered by providing one of the following query parameters:
 
-* `ids`: A list of specific rolegroup ids. Example: ids=1,2,3
-* `q`: A search query. Example: q=some%20text
+* `ids`: A list of specific rolegroup ids. Example: `ids=1,2,3`
+* `q`: A search query. Example: `q=some%20text`
 
 Response payload:
 
